@@ -209,8 +209,9 @@
       /* المفتاح بـdirection:ltr عشان موضع النص يبقى محسوب بالبكسل، والنص العربى
          نفسه بيتعرض صح بالـbidi جوه الصندوق */
       if (narrow) {
-        s += '<rect x="' + (W - 22) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-        s += '<text x="12" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start" direction="ltr">' + esc(cut(row.n, 16)) + ' — ' + fmt(row.v) + '</text>';
+        var chipX = W - 22;
+        s += '<rect x="' + chipX + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+        s += '<text x="' + (chipX - 6) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="end" direction="ltr">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
       } else {
         var lx = W * 0.44;
         s += '<rect x="' + (lx - 18) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
