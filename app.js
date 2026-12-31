@@ -71,7 +71,16 @@
   }
 
   /* ---------- رسم SVG ---------- */
+  /* المقاس بيتحسب من عرض الصندوق نفسه، عشان النص يترسم بالبكسل الحقيقى
+     مش مصغّر: الـSVG بـviewBox ٦٤٠ على موبايل ٣٩٠ كان بيصغّر خط ١٢px لـ٦px. */
   var W = 640, H = 380, PAD = 44;
+  function sizeToBox() {
+    var cw = Math.floor((el.chart.clientWidth || 340) - 16);
+    if (cw < 280) cw = 280;
+    W = cw;
+    H = Math.round(Math.min(430, Math.max(270, cw * 0.74)));
+    PAD = cw < 400 ? 40 : 46;
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -191,6 +200,7 @@
   }
 
   function render() {
+    sizeToBox();
     var parsed = parse(el.data.value);
     el.msg.className = 'msg' + (parsed.errors.length ? ' bad' : '');
     el.msg.textContent = parsed.errors.length ? parsed.errors[0] : '';
