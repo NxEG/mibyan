@@ -206,14 +206,15 @@
     var top = narrow ? (cy + R + 18) : (H / 2 - (rows.length * lh) / 2 + 8);
     rows.forEach(function (row, i) {
       var ly = top + i * lh;
+      /* المفتاح بـdirection:ltr عشان موضع النص يبقى محسوب بالبكسل، والنص العربى
+         نفسه بيتعرض صح بالـbidi جوه الصندوق */
       if (narrow) {
-        /* تحت الدايرة: المفتاح محاذى لليمين زى اتجاه القراءة، والمربع على الطرف */
-        s += '<rect x="' + (W - 26) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-        s += '<text x="' + (W - 34) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="end">' + esc(cut(row.n, 14)) + ' — ' + fmt(row.v) + '</text>';
+        s += '<rect x="' + (W - 22) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+        s += '<text x="12" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start" direction="ltr">' + esc(cut(row.n, 16)) + ' — ' + fmt(row.v) + '</text>';
       } else {
         var lx = W * 0.44;
-        s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-        s += '<text x="' + (lx + 18) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
+        s += '<rect x="' + (lx - 18) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+        s += '<text x="' + lx + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start" direction="ltr">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
       }
     });
     return s;
