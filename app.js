@@ -36,6 +36,7 @@
       return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
     });
   }
+  function ar(n) { return toArabicDigits(n); }
   function fmt(n) {
     var v = Math.round(n * 100) / 100;
     var s = String(v);
@@ -56,13 +57,13 @@
         val = normDigits(m[2]).replace(/[٬\s]/g, '').replace('٫', '.').replace(',', '.');
       } else {
         var parts = raw.split(/\s+/);
-        if (parts.length < 2) { errors.push('السطر ' + (i + 1) + ': محتاج اسم وقيمة'); return; }
+        if (parts.length < 2) { errors.push('السطر ' + ar(i + 1) + ': محتاج اسم وقيمة'); return; }
         val = normDigits(parts.pop()).replace(/[٬\s]/g, '').replace('٫', '.').replace(',', '.');
         name = parts.join(' ');
       }
       var num = Number(val);
-      if (!isFinite(num)) { errors.push('السطر ' + (i + 1) + ': «' + raw + '» مش رقم'); return; }
-      if (!name) name = 'بند ' + (rows.length + 1);
+      if (!isFinite(num)) { errors.push('السطر ' + ar(i + 1) + ': «' + raw + '» مش رقم'); return; }
+      if (!name) name = 'بند ' + ar(rows.length + 1);
       if (seen[name] !== undefined) { rows[seen[name]].v += num; }
       else { seen[name] = rows.length; rows.push({ n: name, v: num }); }
     });
@@ -76,7 +77,7 @@
   var W = 640, H = 380, PAD = 44;
   function sizeToBox() {
     var cw = Math.floor((el.chart.clientWidth || 340) - 16);
-    if (cw < 280) cw = 280;
+    if (cw < 240) cw = 240;
     W = cw;
     H = Math.round(Math.min(430, Math.max(270, cw * 0.74)));
     PAD = cw < 400 ? 40 : 46;
@@ -91,7 +92,8 @@
     s = String(s);
     return s.length > n ? s.slice(0, n - 1) + '…' : s;
   }
-  function ink() { return getComputedStyle(document.body).color || '#16211c'; }
+  /* خلفية الرسم بيضاء دايمًا (فى الوضعين)، فلون النص ثابت غامق — ما يتغيّرش مع الثيم. */
+  function ink() { return '#1a2521'; }
   function line() { return getComputedStyle(document.body).getPropertyValue('--line').trim() || '#d9d4c6'; }
 
   function frame(inner, label) {
@@ -171,8 +173,14 @@
 
   function chartPie(rows) {
     var total = rows.reduce(function (a, r) { return a + Math.max(0, r.v); }, 0);
-    if (!total) return '<text x="' + (W / 2) + '" y="' + (H / 2) + '" font-size="14" fill="#4c5a53" text-anchor="middle">كل القيم صفر — مفيش دايرة تترسم</text>';
-    var cx = 200, cy = H / 2, R = 128, r0 = 66, a0 = -Math.PI / 2;
+    if (!total) return '<text x="' + (W / 2) + '" y="' + (H / 2) + '" font-size="13" fill="#3a4740" text-anchor="middle">كل القيم صفر — مفيش دايرة تترسم</text>';
+    var narrow = W < 430;
+    /* على الشاشة الضيقة: دايرة فوق ومفتاح تحت. على الواسعة: دايرة يمين ومفتاح شمال. */
+    var R = narrow ? Math.min(W * 0.30, H * 0.30) : Math.min(W * 0.20, H * 0.36);
+    var r0 = R * 0.52;
+    var cx = narrow ? W / 2 : W - (W * 0.30);
+    var cy = narrow ? (H * 0.34) : (H / 2);
+    var a0 = -Math.PI / 2;
     var s = '';
     rows.forEach(function (row, i) {
       var frac = Math.max(0, row.v) / total, a1 = a0 + frac * Math.PI * 2;
@@ -191,10 +199,16 @@
              ' A' + r0 + ' ' + r0 + ' 0 ' + large + ' 0 ' + xi0.toFixed(1) + ' ' + yi0.toFixed(1) + ' Z" fill="' +
              PALETTE[i % PALETTE.length] + '"/>';
       }
-      var ly = PAD + 18 + i * 26, lx = 420;
-      s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-      s += '<text x="' + (lx - 8) + '" y="' + ly + '" font-size="13.5" fill="' + ink() + '" text-anchor="end">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
       a0 = a1;
+    });
+    /* المفتاح: سطر لكل بند، جوه حدود الرسم فى الحالتين */
+    var lh = narrow ? 22 : 26;
+    var top = narrow ? (cy + R + 18) : (H / 2 - (rows.length * lh) / 2 + 8);
+    var lx = narrow ? 18 : (W * 0.44);
+    rows.forEach(function (row, i) {
+      var ly = top + i * lh;
+      s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+      s += '<text x="' + (lx + 18) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
     });
     return s;
   }
@@ -296,14 +310,17 @@
   window.addEventListener('resize', function () { /* الرسم SVG بيتمدد بالـCSS */ });
 
   /* ---------- بداية ---------- */
+  /* ?kind=bar|line|pie|hbar بيفتح على نوع معيّن — مفيد للمشاركة وللفحص الآلى */
+  try {
+    var qk = new URLSearchParams(location.search).get('kind');
+    if (qk && ['bar', 'line', 'pie', 'hbar'].indexOf(qk) >= 0) {
+      kind = qk;
+      el.segs.forEach(function (o) { o.classList.toggle('is-on', o.getAttribute('data-kind') === qk); });
+    }
+  } catch (e) { console.warn('تعذّر قراءة نوع الرسم من الرابط:', e); }
+
   var saved = load();
   el.data.value = saved === null ? SAMPLE : saved;
   paintTheme();
   render();
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('تعذّر تسجيل عامل الخدمة:', e); });
-    });
-  }
 })();

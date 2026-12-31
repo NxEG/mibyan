@@ -11,9 +11,9 @@ function grab(name) {
   }
   throw new Error('unbalanced ' + name);
 }
-const code = [grab('toArabicDigits'), grab('normDigits'), grab('fmt'), grab('parse')].join('\n');
+const code = [grab('toArabicDigits'), grab('normDigits'), grab('fmt'), grab('ar'), grab('parse')].join('\n');
 const sandbox = {};
-new Function('exports', code + '\nexports.parse=parse;exports.fmt=fmt;exports.normDigits=normDigits;')(sandbox);
+new Function('exports', code + '\nexports.parse=parse;exports.fmt=fmt;exports.normDigits=normDigits;exports.ar=ar;')(sandbox);
 const { parse, fmt, normDigits } = sandbox;
 
 function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) { console.error('FAIL', msg, a, b); process.exit(1); } }
