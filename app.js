@@ -79,7 +79,7 @@
     var cw = Math.floor((el.chart.clientWidth || 340) - 16);
     if (cw < 240) cw = 240;
     W = cw;
-    H = Math.round(Math.min(430, Math.max(270, cw * 0.74)));
+    H = Math.round(Math.min(460, Math.max(300, cw * 0.82)));
     PAD = cw < 400 ? 40 : 46;
   }
 
@@ -204,11 +204,17 @@
     /* المفتاح: سطر لكل بند، جوه حدود الرسم فى الحالتين */
     var lh = narrow ? 22 : 26;
     var top = narrow ? (cy + R + 18) : (H / 2 - (rows.length * lh) / 2 + 8);
-    var lx = narrow ? 18 : (W * 0.44);
     rows.forEach(function (row, i) {
       var ly = top + i * lh;
-      s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-      s += '<text x="' + (lx + 18) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
+      if (narrow) {
+        /* تحت الدايرة: المفتاح محاذى لليمين زى اتجاه القراءة، والمربع على الطرف */
+        s += '<rect x="' + (W - 26) + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+        s += '<text x="' + (W - 34) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="end">' + esc(cut(row.n, 14)) + ' — ' + fmt(row.v) + '</text>';
+      } else {
+        var lx = W * 0.44;
+        s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
+        s += '<text x="' + (lx + 18) + '" y="' + ly + '" font-size="13" fill="' + ink() + '" text-anchor="start">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
+      }
     });
     return s;
   }
