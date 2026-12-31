@@ -115,7 +115,7 @@
       val = max * i / 4;
       y = bottom - (bottom - top) * i / 4;
       out += '<line x1="' + PAD + '" y1="' + y.toFixed(1) + '" x2="' + (W - PAD) + '" y2="' + y.toFixed(1) + '" stroke="' + line() + '" stroke-width="1"/>';
-      out += '<text x="' + (W - PAD + 6) + '" y="' + (y + 4).toFixed(1) + '" font-size="12" fill="#4c5a53" text-anchor="end">' + fmt(val) + '</text>';
+      out += '<text x="' + (W - PAD + 6) + '" y="' + (y + 4).toFixed(1) + '" font-size="13" fill="#3a4740" text-anchor="end">' + fmt(val) + '</text>';
     }
     return out;
   }
@@ -129,8 +129,8 @@
       var h = max ? Math.max(0, r.v) / max * plotH : 0;
       var x = PAD + 20 + slot * i + (slot - bw) / 2;
       s += '<rect x="' + x.toFixed(1) + '" y="' + (bottom - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (bottom - h - 6).toFixed(1) + '" font-size="12" font-weight="700" fill="' + ink() + '" text-anchor="middle">' + fmt(r.v) + '</text>';
-      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (bottom + 16) + '" font-size="11.5" fill="#4c5a53" text-anchor="middle">' + esc(cut(r.n, 9)) + '</text>';
+      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (bottom - h - 6).toFixed(1) + '" font-size="13.5" font-weight="700" fill="' + ink() + '" text-anchor="middle">' + fmt(r.v) + '</text>';
+      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (bottom + 16) + '" font-size="13" fill="#3a4740" text-anchor="middle">' + esc(cut(r.n, 9)) + '</text>';
     });
     return s;
   }
@@ -145,8 +145,8 @@
       var y = bottom - (max ? Math.max(0, r.v) / max * plotH : 0);
       pts.push(x.toFixed(1) + ',' + y.toFixed(1));
       s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + PALETTE[0] + '"/>';
-      s += '<text x="' + x.toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" font-size="12" font-weight="700" fill="' + ink() + '" text-anchor="middle">' + fmt(r.v) + '</text>';
-      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + 16) + '" font-size="11.5" fill="#4c5a53" text-anchor="middle">' + esc(cut(r.n, 9)) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" font-size="13.5" font-weight="700" fill="' + ink() + '" text-anchor="middle">' + fmt(r.v) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + 16) + '" font-size="13" fill="#3a4740" text-anchor="middle">' + esc(cut(r.n, 9)) + '</text>';
     });
     if (pts.length > 1) {
       s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + PALETTE[0] + '" stroke-width="2.5" stroke-linejoin="round"/>';
@@ -162,9 +162,9 @@
     rows.forEach(function (r, i) {
       var y = top + i * rowH, h = Math.min(22, rowH * 0.55);
       var w = max ? Math.max(0, r.v) / max * plotW : 0;
-      s += '<text x="' + (W - PAD) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" font-size="12" fill="#4c5a53" text-anchor="end">' + esc(cut(r.n, 14)) + '</text>';
+      s += '<text x="' + (W - PAD) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" font-size="13" fill="#3a4740" text-anchor="end">' + esc(cut(r.n, 14)) + '</text>';
       s += '<rect x="' + (W - PAD - labelW - w).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-      s += '<text x="' + (W - PAD - labelW + 8) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="' + ink() + '" text-anchor="start">' + fmt(r.v) + '</text>';
+      s += '<text x="' + (W - PAD - labelW + 8) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" font-size="13.5" font-weight="700" fill="' + ink() + '" text-anchor="start">' + fmt(r.v) + '</text>';
     });
     return s;
   }
@@ -193,7 +193,7 @@
       }
       var ly = PAD + 18 + i * 26, lx = 420;
       s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" rx="3" fill="' + PALETTE[i % PALETTE.length] + '"/>';
-      s += '<text x="' + (lx - 8) + '" y="' + ly + '" font-size="12.5" fill="' + ink() + '" text-anchor="end">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
+      s += '<text x="' + (lx - 8) + '" y="' + ly + '" font-size="13.5" fill="' + ink() + '" text-anchor="end">' + esc(cut(row.n, 12)) + ' — ' + fmt(row.v) + '</text>';
       a0 = a1;
     });
     return s;
