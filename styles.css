@@ -7,10 +7,12 @@
   --brand: #14513F;
   --brand-ink: #ffffff;
   --gold: #8a6a12;
+  --bad: #a51d1d;
   --radius: 16px;
   --pad: 16px;
 }
 html[data-theme="dark"] {
+  --bad: #ff9a9a;
   --bg: #0f1512;
   --card: #17201b;
   --ink: #eef3ef;
@@ -22,6 +24,7 @@ html[data-theme="dark"] {
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
+    --bad: #ff9a9a;
     --bg: #0f1512;
     --card: #17201b;
     --ink: #eef3ef;
@@ -94,8 +97,7 @@ textarea {
 .chart-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--card); }
 .chart-box svg { display: block; width: 100%; height: auto; }
 .msg { margin: 8px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
-.msg.bad { color: #a51d1d; }
-html[data-theme="dark"] .msg.bad { color: #ff9a9a; }
+.msg.bad { color: var(--bad); }
 
 .plain { margin: 0; padding-inline-start: 18px; font-size: 14.5px; }
 .plain li { margin: 4px 0; }
